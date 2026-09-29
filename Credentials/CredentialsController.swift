@@ -8,10 +8,10 @@
 import UIKit
 
 struct SymbolBlock {
-    let x: CGFloat
-    let y: CGFloat
-    let width: CGFloat
-    let height: CGFloat
+    let x: Double
+    let y: Double
+    let width: Double
+    let height: Double
 }
 
 class CredentialsController: UIViewController {
