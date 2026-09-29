@@ -54,31 +54,6 @@ class CredentialsController: UIViewController {
         initSliders()
     }
 
-    @IBAction func handleChangeColor(_: UIButton) {
-        paintSymbol(symbolS)
-        paintSymbol(symbolB)
-    }
-
-    @IBAction func handleHorizontalRescale(_ sender: UISlider) {
-        let scaledWidth = CGFloat(sender.value) * symbolView.frame.width / 2.0
-
-        symbolS.frame.origin.x = symbolView.frame.width / 2.0 - scaledWidth
-        rescaleSymbol(symbol: symbolS, positions: sPositions, wSize: scaledWidth, hSize: symbolS.frame.height)
-
-        symbolB.frame.origin.x = symbolView.frame.width / 2.0
-        rescaleSymbol(symbol: symbolB, positions: bPositions, wSize: scaledWidth, hSize: symbolS.frame.height)
-    }
-
-    @IBAction func handleVerticalRescale(_ sender: UISlider) {
-        let scaledHeight = CGFloat(sender.value) * symbolView.frame.height
-
-        symbolS.frame.origin.y = (symbolView.frame.height - scaledHeight) / 2.0
-        rescaleSymbol(symbol: symbolS, positions: sPositions, wSize: symbolS.frame.width, hSize: scaledHeight)
-
-        symbolB.frame.origin.y = (symbolView.frame.height - scaledHeight) / 2.0
-        rescaleSymbol(symbol: symbolB, positions: bPositions, wSize: symbolS.frame.width, hSize: scaledHeight)
-    }
-
     func initSymbols() {
         let size = min(symbolView.frame.width / 2.0, symbolView.frame.height)
 
@@ -136,5 +111,30 @@ class CredentialsController: UIViewController {
                 alpha: .random(in: 0.5 ... 1)
             )
         }
+    }
+
+    @IBAction func handleChangeColor(_: UIButton) {
+        paintSymbol(symbolS)
+        paintSymbol(symbolB)
+    }
+
+    @IBAction func handleHorizontalRescale(_ sender: UISlider) {
+        let scaledWidth = CGFloat(sender.value) * symbolView.frame.width / 2.0
+
+        symbolS.frame.origin.x = symbolView.frame.width / 2.0 - scaledWidth
+        rescaleSymbol(symbol: symbolS, positions: sPositions, wSize: scaledWidth, hSize: symbolS.frame.height)
+
+        symbolB.frame.origin.x = symbolView.frame.width / 2.0
+        rescaleSymbol(symbol: symbolB, positions: bPositions, wSize: scaledWidth, hSize: symbolS.frame.height)
+    }
+
+    @IBAction func handleVerticalRescale(_ sender: UISlider) {
+        let scaledHeight = CGFloat(sender.value) * symbolView.frame.height
+
+        symbolS.frame.origin.y = (symbolView.frame.height - scaledHeight) / 2.0
+        rescaleSymbol(symbol: symbolS, positions: sPositions, wSize: symbolS.frame.width, hSize: scaledHeight)
+
+        symbolB.frame.origin.y = (symbolView.frame.height - scaledHeight) / 2.0
+        rescaleSymbol(symbol: symbolB, positions: bPositions, wSize: symbolS.frame.width, hSize: scaledHeight)
     }
 }
