@@ -15,9 +15,6 @@ struct SymbolBlock {
 }
 
 class CredentialsController: UIViewController {
-    let wRatio = 1.0 / 11.0
-    let hRatio = 1.0 / 12.0
-
     let sPositions = [
         SymbolBlock(x: 7, y: 3, width: 2, height: 1),
         SymbolBlock(x: 3, y: 2, width: 5, height: 1),
@@ -37,6 +34,9 @@ class CredentialsController: UIViewController {
         SymbolBlock(x: 4, y: 8, width: 4, height: 1),
         SymbolBlock(x: 7, y: 6, width: 2, height: 2),
     ]
+
+    let wRatio = 1.0 / 11.0
+    let hRatio = 1.0 / 12.0
 
     @IBOutlet var symbolView: UIView!
     @IBOutlet var controlView: UIView!
@@ -80,18 +80,20 @@ class CredentialsController: UIViewController {
     }
 
     func initSymbols() {
-        let size = symbolView.frame.width / 2.0
+        let size = min(symbolView.frame.width / 2.0, symbolView.frame.height)
 
         symbolS = UIView()
-        initSymbol(symbol: symbolS, positions: sPositions, x: 0, y: (symbolView.frame.height - size) / 2.0, width: size, height: size)
+        initSymbol(symbol: symbolS, positions: sPositions, x: symbolView.frame.width / 2.0 - size, y: (symbolView.frame.height - size) / 2.0, width: size, height: size)
 
         symbolB = UIView()
         initSymbol(symbol: symbolB, positions: bPositions, x: symbolView.frame.width / 2.0, y: (symbolView.frame.height - size) / 2.0, width: size, height: size)
     }
 
     func initSliders() {
-        horizontalSlider.value = 1.0
-        verticalSlider.value = Float(symbolView.frame.width / symbolView.frame.height) / 2.0
+        let size = min(symbolView.frame.width / 2.0, symbolView.frame.height)
+
+        horizontalSlider.value = Float(size / (symbolView.frame.width / 2.0))
+        verticalSlider.value = Float(size / symbolView.frame.height)
     }
 
     func initSymbol(symbol: UIView, positions: [SymbolBlock], x: Double, y: Double, width: Double, height: Double) {
@@ -108,7 +110,7 @@ class CredentialsController: UIViewController {
             subview.backgroundColor = .black
         }
 
-        view.addSubview(symbol)
+        symbolView.addSubview(symbol)
     }
 
     func rescaleSymbol(symbol: UIView, positions: [SymbolBlock], wSize: Double, hSize: Double) {
