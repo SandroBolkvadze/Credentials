@@ -50,8 +50,8 @@ class CredentialsController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        initSymbols()
         initSliders()
+        initSymbols()
     }
 
     func initSymbols() {
